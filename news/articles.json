@@ -21,6 +21,27 @@
   },
   "articles": [
     {
+      "date": "2026-11-29",
+      "slug": "深度干货美国联邦法院律师选择指南bar-admissionf",
+      "title": "深度干货：美国联邦法院律师选择指南——Bar Admission、Federal Court Admission 与 Pro Hac Vice 到底差在哪",
+      "category": "guide",
+      "category_label": "科普教程",
+      "category_icon": "fa-user-tie",
+      "excerpt": "跨境电商卖家遭遇美国 TRO 时，最常踩的坑之一就是找了一位",
+      "read_time": "11分钟",
+      "views": 0,
+      "author": "张兆新",
+      "hot": false,
+      "tags": [
+        "TRO律师",
+        "Bar Admission",
+        "Pro Hac Vice",
+        "美国联邦法院",
+        "跨境电商TRO"
+      ],
+      "source": "auto"
+    },
+    {
       "date": "2026-11-28",
       "slug": "auto-202611281005",
       "title": "跨境卖家必读：TRO来袭前，如何留存采购合规证据",
