@@ -21,6 +21,27 @@
   },
   "articles": [
     {
+      "date": "2026-12-11",
+      "slug": "auto-202612111755",
+      "title": "深度｜Schedule A 批量诉讼的法律本质：为什么它成了跨境电商维权的主流武器",
+      "category": "analysis",
+      "category_label": "深度分析",
+      "category_icon": "fa-gavel",
+      "excerpt": "Schedule A 批量诉讼为何成为跨境电商维权主流？本文从联邦民事诉讼规则第20条合并被告的法律依据出发，拆解密封立案、单方TRO、资金冻结等程序特点，剖析其效率与争议并存的结构性原因，并为被告卖家提供可执行的应对思路。",
+      "read_time": "11分钟",
+      "views": 0,
+      "author": "张兆新",
+      "hot": false,
+      "tags": [
+        "Schedule A",
+        "批量诉讼",
+        "TRO",
+        "跨境电商",
+        "联邦民事诉讼规则"
+      ],
+      "source": "auto"
+    },
+    {
       "date": "2026-12-10",
       "slug": "auto-202612101641",
       "title": "干货必读｜PayPal 资金冻结全流程详解：从 TRO 送达、账户限制到解冻路径",
