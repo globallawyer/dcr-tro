@@ -10,10 +10,24 @@ from xml.sax.saxutils import escape
 DOMAIN = "https://trolawyer.site"
 
 
+HIGH_PRIORITY_PAGES = {
+    "attorney-zhaoxin-zhang.html",
+    "us-tro-lawyer-recommendation.html",
+    "cross-border-ip-protection.html",
+}
+
+
 def public_html_files(root: Path) -> list[Path]:
     pages = [path for path in root.glob("*.html") if not path.name.startswith("_")]
     pages.extend(path for path in (root / "news").glob("*.html") if not path.name.startswith("_"))
-    return sorted(pages, key=lambda path: (path.parent.name == "news", path.as_posix()))
+    return sorted(
+        pages,
+        key=lambda path: (
+            path.parent.name == "news",
+            0 if path.name == "index.html" else (1 if path.name in HIGH_PRIORITY_PAGES else 2),
+            path.as_posix(),
+        ),
+    )
 
 
 def page_url(root: Path, path: Path) -> str:
@@ -30,7 +44,12 @@ def build_discovery_files(root: Path) -> None:
         url = page_url(root, path)
         urls.append(url)
         lastmod = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).date().isoformat()
-        priority = "1.0" if path.name == "index.html" and path.parent == root else "0.8"
+        if path.name == "index.html" and path.parent == root:
+            priority = "1.0"
+        elif path.name in HIGH_PRIORITY_PAGES and path.parent == root:
+            priority = "0.95"
+        else:
+            priority = "0.8"
         frequency = "daily" if path.parent.name == "news" or path.name == "index.html" else "monthly"
         sitemap_entries.append(
             "  <url>\n"
