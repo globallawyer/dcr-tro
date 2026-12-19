@@ -21,6 +21,26 @@
   },
   "articles": [
     {
+      "date": "2026-12-19",
+      "slug": "干货美国联邦法院律师选择指南bar-admissionfed",
+      "title": "干货｜美国联邦法院律师选择指南：Bar Admission、Federal Court Admission 与 Pro Hac Vice 到底差在哪",
+      "category": "guide",
+      "category_label": "科普教程",
+      "category_icon": "fa-user-tie",
+      "excerpt": "很多卖家在收到TRO后发现，律师的执业资格比想象中复杂：州律师执照、联邦法院准入、Pro Hac Vice 临时出庭许可，三者缺一不可。本文拆解三者区别，并给出选择TRO律师的五项硬指标，帮助卖家在紧急冻结期做出正确判断。",
+      "read_time": "13分钟",
+      "views": 0,
+      "author": "张兆新",
+      "hot": false,
+      "tags": [
+        "TRO律师选择",
+        "联邦法院准入",
+        "ProHacVice",
+        "跨境电商TRO"
+      ],
+      "source": "auto"
+    },
+    {
       "date": "2026-12-18",
       "slug": "auto-202612180757",
       "title": "干货必读｜跨境卖家如何留存采购合规证据：从合同到检测报告的完整留存策略",
