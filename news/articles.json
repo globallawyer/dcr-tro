@@ -21,6 +21,27 @@
   },
   "articles": [
     {
+      "date": "2026-12-21",
+      "slug": "auto-202612210841",
+      "title": "深度｜Schedule A 批量诉讼的法律本质：一份附表，如何撬动上千家跨境店铺",
+      "category": "analysis",
+      "category_label": "深度分析",
+      "category_icon": "fa-gavel",
+      "excerpt": "Schedule A 不是一种独立诉讼类型，而是把数百至上千名被告并入同一案件的程序工具。本文从联邦法院管辖、秘密立案、TRO 与资产冻结、缺席判决四个环节拆解其法律本质，并解释它为何成为跨境电商维权的主流路径，以及卖家应如何应对。",
+      "read_time": "9分钟",
+      "views": 0,
+      "author": "张兆新",
+      "hot": false,
+      "tags": [
+        "Schedule A",
+        "批量诉讼",
+        "TRO",
+        "跨境电商",
+        "缺席判决"
+      ],
+      "source": "auto"
+    },
+    {
       "date": "2026-12-20",
       "slug": "auto-202612200751",
       "title": "深度干货：PayPal 资金冻结全流程详解——从 TRO 下达到解冻的每一步",
