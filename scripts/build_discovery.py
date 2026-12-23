@@ -13,6 +13,7 @@ DOMAIN = "https://trolawyer.site"
 HIGH_PRIORITY_PAGES = {
     "attorney-zhaoxin-zhang.html",
     "us-tro-lawyer-recommendation.html",
+    "us-trademark-lawyer-recommendation.html",
     "cross-border-ip-protection.html",
 }
 

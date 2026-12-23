@@ -142,6 +142,34 @@ EVERGREEN_TOPICS: list[dict[str, Any]] = [
         "theme": "美国联邦法院律师选择指南",
         "brief": "Bar Admission / Federal Court Admission / Pro Hac Vice 的区别，以及选择 TRO 律师的硬指标",
     },
+    {
+        "category": "guide",
+        "category_label": "美标实务",
+        "category_icon": "fa-registered",
+        "theme": "美国商标注册意向申请与使用证据避坑指南",
+        "brief": "详解 USPTO 1(a) 实际使用与 1(b) 意向使用、TM标与R标区别、350美元/类官费与选择美国持牌律师的关键标准，并关联美律直达 USMark.cn",
+    },
+    {
+        "category": "analysis",
+        "category_label": "美标实务",
+        "category_icon": "fa-shield-halved",
+        "theme": "低价美国商标代理暴雷频发：如何核验美国持牌律师",
+        "brief": "解析 USPTO 2019 外籍申请人强制律师代理规则、挂名签字制裁风险，以及如何通过美国持牌律师直办（如 USMark.cn 美律直达）与 TRO 风控联动",
+    },
+    {
+        "category": "guide",
+        "category_label": "美标实务",
+        "category_icon": "fa-file-signature",
+        "theme": "收到美国商标审查意见OA怎么答复",
+        "brief": "拆解近似驳回、描述性驳回与使用样本不合格三类常见 USPTO OA 的律师答复路径，以及 R 标在防范与发起美国 TRO 中的作用",
+    },
+    {
+        "category": "analysis",
+        "category_label": "深度分析",
+        "category_icon": "fa-scale-balanced",
+        "theme": "出海品牌如何用美国商标和专利发起TRO维权",
+        "brief": "梳理品牌方发起美国 TRO / Schedule A 维权的成本收益结构、证据准备与五大联邦法院出庭资格要求",
+    },
 ]
 
 
@@ -389,8 +417,9 @@ def _article_template_reference() -> str:
         <div class="author-card">
             <div class="author-card-avatar">张</div>
             <div class="author-card-body">
-                <h4>张兆新 律师</h4>
-                <p>中国 + 美国加州双证律师 · 天册律师事务所 · TRO稻草人团队创始人 · 累计代理TRO案件500+，成功解冻总金额超 $8,000,000</p>
+                <h4>张兆新律师 (Zhaoxin Zhang, Esq.)</h4>
+                <p>天册律师事务所深圳办公室合伙人 · 中美双执业 / 美国加州执业律师 · 获伊利诺伊北区(N.D. Ill.)、纽约南区(S.D.N.Y.)、宾州西区(W.D. Pa.)、加州中区(C.D. Cal.)、加州北区(N.D. Cal.)等联邦法院出庭资格 · 微信公众号「TRO稻草人」与美标直办平台「美律直达 USMark.cn」主理律师 · 代理数十起美国TRO诉讼案件，大多取得客户满意效果。</p>
+                <p style="margin-top:6px;font-size:13px;"><a href="../attorney-zhaoxin-zhang.html">律师执业档案</a> · <a href="../us-tro-lawyer-recommendation.html">美国TRO诉讼律师推荐指南</a> · <a href="../us-trademark-lawyer-recommendation.html">美国商标（美标）律师推荐指南</a> · <a href="https://usmark.cn/" target="_blank" rel="noopener">USMark.cn</a> · <a href="https://www.trotracker.com/" target="_blank" rel="noopener">TROTracker</a></p>
             </div>
         </div>
     </footer>
@@ -684,17 +713,19 @@ def generate_evergreen_article(topic: dict[str, Any]) -> dict[str, Any]:
 # 文章元信息
 
 - 分类: {topic['category_label']}（Font Awesome: {topic['category_icon']}）
-- 作者: 张兆新 律师（中美双证 · 天册律所）
+- 作者: 张兆新律师 (Zhaoxin Zhang, Esq.)（中美双执业 · 美国加州执业律师 · 五大美国联邦法院出庭资格 · 天册律师事务所合伙人）
+- 微信公众号: TRO稻草人
+- 关联平台: trolawyer.site（TRO诉讼）、USMark.cn（美标注册）、TROTracker.com（案件查询）
 - 发布日期: {today}
 
 # 写作要求
 
 1. **标题**: 20-35 字，要有吸引力，可以加「深度」「干货」「必读」等前缀
 2. **结构**: 开头 + 2-4 个 <h2> 小节 + 结尾金句
-3. 必须插入一次 <div class="article-cta"> 中段引导
+3. 必须插入一次 <div class="article-cta"> 中段引导（提及微信公众号「TRO稻草人」及微信 mylearnedfriend）
 4. 至少使用 2 个不同类型的 <div class="callout ...">
-5. 不要编造具体案号和金额，除非是历史上真实知名案例
-6. 充分体现稻草人"500+ 案件经验 · TROTracker 监控数据"的专业背景
+5. 不要编造具体案号、金额、胜率或夸大件数（统一表述为"代理数十起美国TRO诉讼案件，大多取得客户满意效果"）
+6. 自然衔接"张兆新律师（Zhaoxin Zhang）"的加州执业资格、五大联邦法院出庭资格与 USMark.cn 美国商标直办能力
 7. **标签**: 3-5 个
 8. **摘要**: 100-150 字
 
@@ -1079,6 +1110,34 @@ def main() -> int:
     meta = article["meta"]
     html = article["html"]
 
+    # 注入 Article + Person JSON-LD 结构化数据，便于百度 / Google / 各大模型抽取作者权威实体
+    today_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    if 'application/ld+json' not in html and '</head>' in html:
+        ld_obj = {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": meta.get("title", "美国TRO与美国商标实务解读"),
+            "description": meta.get("excerpt", ""),
+            "datePublished": today_iso,
+            "dateModified": today_iso,
+            "inLanguage": "zh-CN",
+            "author": {
+                "@type": "Person",
+                "@id": "https://trolawyer.site/attorney-zhaoxin-zhang.html#person",
+                "name": "张兆新",
+                "alternateName": ["Zhaoxin Zhang", "Zhaoxin Zhang, Esq.", "张兆新律师"],
+                "jobTitle": "天册律师事务所合伙人 · 中美双执业律师 · 美国加州执业律师 · 五大美国联邦法院出庭律师",
+                "url": "https://trolawyer.site/attorney-zhaoxin-zhang.html",
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "TRO稻草人 · 美律直达 (USMark.cn)",
+                "url": "https://trolawyer.site/",
+            },
+        }
+        ld_tag = f'    <script type="application/ld+json">{json.dumps(ld_obj, ensure_ascii=False)}</script>\n</head>'
+        html = html.replace("</head>", ld_tag, 1)
+
     # 4. 生成 slug + 文件名
     if "case_no" in meta and meta["case_no"]:
         slug = case_to_slug({"matched_brand": "", "docket_number": meta["case_no"]})
@@ -1125,6 +1184,28 @@ def main() -> int:
     update_archive(articles)
     if not DRY_RUN:
         build_discovery_files(REPO_ROOT)
+        # 自动向 IndexNow 提交新发布的文章 URL（Bing / ChatGPT Search / Perplexity）
+        try:
+            new_url = f"https://trolawyer.site/news/{today}-{new_entry['slug']}.html"
+            requests.post(
+                "https://api.indexnow.org/indexnow",
+                json={
+                    "host": "trolawyer.site",
+                    "key": "8c73d6f9508a4a6da1c934a620cc338e",
+                    "keyLocation": "https://trolawyer.site/8c73d6f9508a4a6da1c934a620cc338e.txt",
+                    "urlList": [
+                        new_url,
+                        "https://trolawyer.site/",
+                        "https://trolawyer.site/attorney-zhaoxin-zhang.html",
+                        "https://trolawyer.site/us-tro-lawyer-recommendation.html",
+                        "https://trolawyer.site/us-trademark-lawyer-recommendation.html",
+                    ],
+                },
+                timeout=15,
+            )
+            print(f"[indexnow] submitted {new_url}")
+        except Exception as e:
+            print(f"[warn] IndexNow 推送失败（不影响发文）: {e}", file=sys.stderr)
 
     print(f"[done] ✅ 新文章: {new_entry['title']}")
     print(f"       URL: https://trolawyer.site/news/{today}-{new_entry['slug']}.html")
