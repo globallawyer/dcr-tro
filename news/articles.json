@@ -21,6 +21,27 @@
   },
   "articles": [
     {
+      "date": "2026-12-25",
+      "slug": "auto-202612250850",
+      "title": "干货必读｜TRO和解协议必须看的8个条款，少看一条都可能白赔钱",
+      "category": "guide",
+      "category_label": "科普教程",
+      "category_icon": "fa-handshake",
+      "excerpt": "TRO和解协议不是签个字就完事。Full Release、No Admission、Confidentiality、付款与解冻顺序等8个条款，直接决定你赔完钱能不能拿回店铺、会不会二次被诉。本文逐条拆解英文协议原句，帮跨境卖家识别和解协议中的常见陷阱。",
+      "read_time": "14分钟",
+      "views": 0,
+      "author": "张兆新",
+      "hot": false,
+      "tags": [
+        "TRO和解协议",
+        "FullRelease",
+        "跨境电商合规",
+        "美国TRO",
+        "和解条款解读"
+      ],
+      "source": "auto"
+    },
+    {
       "date": "2026-12-24",
       "slug": "auto-202612240837",
       "title": "深度｜兰哈姆法法定赔偿200万美元上限，究竟是怎么算出来的？",
